@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Special Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+}
+
+/* FIRST PAGE */
+
+.first-page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    background:
+    radial-gradient(circle at 50% 40%,#24004d,#080014 55%,#000);
+}
+
+.stars {
+    position: absolute;
+    inset: -50%;
+    background-image:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(2px 2px at 70% 60%,cyan,transparent),
+    radial-gradient(2px 2px at 40% 80%,white,transparent),
+    radial-gradient(3px 3px at 80% 20%,magenta,transparent);
+    background-size: 200px 200px;
+    animation: starsMove 15s linear infinite;
+}
+
+@keyframes starsMove {
+    from {transform: rotate(0deg) scale(1);}
+    to {transform: rotate(360deg) scale(1.3);}
+}
+
+.welcome-box {
+    position: relative;
+    z-index: 2;
+    width: 95%;
+    max-width: 650px;
+    padding: 25px 15px;
+    animation: cinematic 1.8s ease-out;
+}
+
+@keyframes cinematic {
+    0% {
+        opacity: 0;
+        transform: scale(.2) rotateX(60deg);
+        filter: blur(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+        filter: blur(0);
+    }
+}
+
+.top-text {
+    color: cyan;
+    letter-spacing: 6px;
+    font-size: 11px;
+    animation: blink 1.5s infinite;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    border: 3px solid cyan;
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px cyan, inset 0 0 20px cyan;
+    animation: rotateCircle 5s linear infinite;
+}
+
+.circle-inner {
+    font-size: 45px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 20px cyan;
+}
+
+@keyframes rotateCircle {
+    to {transform: rotate(360deg);}
+}
+
+.welcome {
+    color: #ff00ff;
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.glitch {
+    font-size: clamp(40px,10vw,85px);
+    font-weight: 900;
+    color: white;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 10px cyan,
+        0 0 30px cyan,
+        0 0 60px magenta;
+    animation: glitch 2s infinite;
+}
+
+@keyframes glitch {
+    0%,90%,100% {transform: translate(0);}
+    92% {transform: translate(-4px,2px);}
+    94% {transform: translate(4px,-2px);}
+    96% {transform: translate(-3px,1px);}
+}
+
+.second-name {
+    font-size: clamp(14px,4vw,23px);
+    color: #ff36ed;
+    margin-top: 15px;
+    text-shadow: 0 0 15px magenta;
+}
+
+.line {
+    height: 2px;
+    width: 150px;
+    margin: 25px auto;
+    background: linear-gradient(90deg,transparent,cyan,magenta,transparent);
+    box-shadow: 0 0 15px cyan;
+    animation: lineGlow 2s infinite alternate;
+}
+
+@keyframes lineGlow {
+    from {width: 100px;opacity:.5;}
+    to {width: 250px;opacity:1;}
+}
+
+.description {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.update-btn {
+    margin-top: 35px;
+    padding: 18px 45px;
+    border: 2px solid cyan;
+    border-radius: 50px;
+    background: linear-gradient(90deg,#09001c,#25004d);
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 15px cyan, 0 0 35px #ff00ff55;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px cyan;
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 40px magenta;
+    }
+}
+
+.powered {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 40px;
+}
+
+.powered span {
+    color: cyan;
+    text-shadow: 0 0 10px cyan;
+}
+
+@keyframes blink {
+    50% {opacity: .3;}
+}
+
+/* SECOND PAGE - VIDEO */
+
+.video-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 9999;
+}
+
+.video-page video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: black;
+}
+
+/* HIDE CONTROLS */
+
+video::-webkit-media-controls {
+    display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST INTERFACE -->
+
+<div class="first-page" id="firstPage">
+
+    <div class="stars"></div>
+
+    <div class="welcome-box">
+
+        <div class="top-text">
+            ✦ SYSTEM INITIALIZED ✦
+        </div>
+
+        <div class="circle">
+            <div class="circle-inner">M</div>
+        </div>
+
+        <p class="welcome">
+            SPECIAL WELCOME
+        </p>
+
+        <h1 class="glitch">
+            MOHIDUL
+        </h1>
+
+        <h2 class="second-name">
+            Bokachoda Nunumukho
+        </h2>
+
+        <div class="line"></div>
+
+        <p class="description">
+            YOUR SPECIAL SURPRISE IS WAITING...
+        </p>
+
+        <button class="update-btn" onclick="openUpdate()">
+            ⚡ UPDATE NOW ⚡
+        </button>
+
+        <div class="powered">
+            POWERED BY <span>MIRAJ</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SECOND INTERFACE -->
+
+<div class="video-page" id="videoPage">
+
+    <video
+        id="myVideo"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        controlslist="nodownload noplaybackrate nofullscreen"
+        disablepictureinpicture
+        oncontextmenu="return false">
+
+        <source src="video.mp4" type="video/mp4">
+
+    </video>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+async function openUpdate() {
+
+    const first = document.getElementById("firstPage");
+    const page = document.getElementById("videoPage");
+    const video = document.getElementById("myVideo");
+
+    first.style.display = "none";
+    page.style.display = "block";
+
+    video.currentTime = 0;
+
+    try {
+
+        if (video.requestFullscreen) {
+            await video.requestFullscreen();
+        } 
+        else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+        }
+
+        await video.play();
+
+    } catch (error) {
+
+        try {
+            await video.play();
+        } catch (e) {
+            console.log("Playback blocked by browser.");
+        }
+
+    }
+
+}
+
+// Disable common keyboard controls while video is visible
+
+document.addEventListener("keydown", function(e) {
+
+    if (document.getElementById("videoPage").style.display === "block") {
+
+        if ([" ", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+            e.preventDefault();
+        }
+
+    }
+
+});
+
+// Prevent accidental pause
+
+document.getElementById("myVideo").addEventListener("pause", function() {
+
+    if (!this.ended &&
+        document.getElementById("videoPage").style.display === "block") {
+
+        this.play().catch(() => {});
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
